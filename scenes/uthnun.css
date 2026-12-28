@@ -1,0 +1,29 @@
+/* يا ذا العثنون (al-Kafi 1:494–495 h4, mursal: every chip dashed): al-Ma'mun's hall at night, his place on the dais at
+   the back, the maidservants with their cups, Mukhariq and his oud, the word, the oud on the floor. The words keep to a
+   right-hand column on a soft dark panel (the shape of rida-life eid.css: the column runs down over the lit back wall);
+   the hall takes the left and centre. On phones the words sit on top over a scrim and the hall keeps the lower part.
+   The gloss («من الخبر … ومن الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. */
+.uthnun .stage { background: #0e080a; }
+.uthnun .ut-t { top: 8vh; max-width: min(100%, 33rem); }
+.uthnun .ut-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(14, 8, 10, .74); border-radius: 14px; filter: blur(12px);
+}
+.uthnun .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.uthnun .kick { color: var(--green-hi); }
+.uthnun .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.ut-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.ut-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .uthnun .ut-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .uthnun .ut-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(14, 8, 10, .92) 64%, rgba(14, 8, 10, 0)); border-radius: 0; filter: none; }
+  .uthnun .cap { font-size: .92rem; line-height: 1.78; }
+  .ut-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .uthnun .ut-t::before { display: none; }
+:root:not(.fx-on) .uthnun .stage { padding-bottom: 80vh; }
+html.en .ut-gloss > .en { font-size: .88em; }
+/* English: the last panel in two steps (the class comes from uthnun.js): its words, then from p .94 its gloss alone; not during Play (play.js measures the blocks) */
+html.en.fx-on:not(.playing) .uthnun:not(.en-gl) .ut-t:last-of-type > .ut-gloss, html.en.fx-on:not(.playing) .uthnun.en-gl .ut-t:last-of-type > :not(.ut-gloss) { display: none; }
+html.en.fx-on .uthnun .ut-t:last-of-type > * { animation: en-step .5s ease-out both; }
+@keyframes en-step { from { opacity: 0; } }

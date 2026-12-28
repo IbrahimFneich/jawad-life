@@ -1,0 +1,31 @@
+/* عند هذه يُخاف عليّ (al-Kafi 1:323 h1, Isma'il b. Mihran; al-Kafi 1:492 and al-Irshad 2:295 in the last caption): the
+   edge of Medina where the road leaves for the north, seen twice, in the morning and at a darker hour. The words keep to
+   a right-hand column on a soft dark panel (the shape of rida-life eid.css); the town and the road take the left and
+   centre. On phones the words sit on top over a scrim and the road keeps the lower part. The gloss («من الخبر … ومن
+   الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. */
+.kharja .stage { background: #120c10; }
+.kharja .kj-t { top: 8vh; max-width: min(100%, 33rem); }
+.kharja .kj-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(16, 10, 14, .74); border-radius: 14px; filter: blur(12px);
+}
+.kharja .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.kharja .cap + .src + .cap { margin-top: .9rem; }
+.kharja .qt { font-size: clamp(1.45rem, 2.2vw + .5rem, 2.5rem); }
+.kharja .kick { color: var(--green-hi); }
+.kj-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.kj-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .kharja .kj-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .kharja .kj-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(16, 10, 14, .92) 64%, rgba(16, 10, 14, 0)); border-radius: 0; filter: none; }
+  .kharja .cap { font-size: .92rem; line-height: 1.78; }
+  .kharja .cap + .src + .cap { margin-top: .6rem; }
+  .kj-gloss { font-size: .72rem; line-height: 1.72; }
+}
+html:not(.fx-on) .kharja .kj-t::before { display: none; }
+:root:not(.fx-on) .kharja .stage { padding-bottom: 80vh; }
+html.en .kj-gloss > .en { font-size: .88em; }
+/* English: the last panel in two steps (the class comes from kharja.js): its words, then from p .95 its gloss alone; not during Play (play.js measures the blocks) */
+html.en.fx-on:not(.playing) .kharja:not(.en-gl) .kj-t:last-of-type > .kj-gloss, html.en.fx-on:not(.playing) .kharja.en-gl .kj-t:last-of-type > :not(.kj-gloss) { display: none; }
+html.en.fx-on .kharja .kj-t:last-of-type > * { animation: en-step .5s ease-out both; }
+@keyframes en-step { from { opacity: 0; } }

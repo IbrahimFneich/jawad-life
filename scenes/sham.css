@@ -1,0 +1,34 @@
+/* من الشام إلى الكوفة (al-Kafi 1:492–493 h1, 'Ali b. Khalid; weak: Muhammad b. Hassan): the prison at al-'Askar, the
+   night journey as a map (no road between the places, a light that goes out and comes up), the road to Iraq, the note,
+   the empty cell at dawn. The words keep to a right-hand column over a soft dark panel; the picture takes the left. On
+   phones the words sit on top over a scrim and the picture keeps the lower part. The gloss («من الخبر … ومن الرسم لا من
+   الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. Shape: rida-life eid.css / masir.css. */
+.sham .stage { background: #0a0a10; }
+.sham .sm-t { top: 8vh; max-width: min(100%, 33rem); }
+.sham .sm-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(10, 9, 14, .78); border-radius: 14px; filter: blur(12px);
+}
+.sham .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.sham .qt { font-size: clamp(1.4rem, 1.5vw + .7rem, 2.2rem); max-width: 26ch; margin-top: .3rem; }
+.sham .kick { color: var(--green-hi); }
+.sham .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.sm-note, .sm-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.sm-note { color: var(--fg-dim); }
+.sm-gloss { font-size: .76rem; }
+.sm-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .sham .sm-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .sham .sm-t::before { inset: -6vh 0 -6vh; background: linear-gradient(to bottom, rgba(10, 9, 14, .93) 70%, rgba(10, 9, 14, 0)); border-radius: 0; filter: none; }
+  .sham .cap { font-size: .9rem; line-height: 1.74; }
+  .sham .qt { font-size: 1.22rem; line-height: 1.7; }
+  .sham .src { font-size: .62rem; margin-top: .4rem; }
+  .sm-note, .sm-gloss { font-size: .7rem; line-height: 1.66; margin-top: .45rem; }
+}
+html:not(.fx-on) .sham .sm-t::before { display: none; }
+:root:not(.fx-on) .sham .stage { padding-bottom: 100vh; } /* the still map keeps a whole clear screen: al-'Askar sits near its top */
+html.en .sm-note > .en, html.en .sm-gloss > .en { font-size: .88em; }
+/* English: the last panel in two steps (the class comes from sham.js): its words, then from p .9575 its gloss alone; not during Play (play.js measures the blocks) */
+html.en.fx-on:not(.playing) .sham:not(.en-gl) .sm-t:last-of-type > .sm-gloss, html.en.fx-on:not(.playing) .sham.en-gl .sm-t:last-of-type > :not(.sm-gloss) { display: none; }
+html.en.fx-on .sham .sm-t:last-of-type > * { animation: en-step .5s ease-out both; }
+@keyframes en-step { from { opacity: 0; } }
