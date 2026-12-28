@@ -1,0 +1,31 @@
+/* القافة (al-Kafi 1:322–323 h14, 'Ali b. Ja'far): a walled garden of palms in Medina, late in the day, the light behind
+   the wall. The words keep to a right-hand column over a soft dark panel (rida-life eid.css: the column runs down over
+   the bright sky and the wall, so the text needs its own ground at 1440×900 and 1280×720); the garden takes the left
+   and centre. On phones the words sit on top over a scrim and the garden keeps the lower part. The gloss («من الخبر …
+   ومن الرسم لا من الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. */
+.qafa .stage { background: #120b0c; }
+.qafa .qf-t { top: 8vh; max-width: min(100%, 33rem); }
+.qafa .qf-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(16, 10, 11, .74); border-radius: 14px; filter: blur(12px);
+}
+.qafa .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.qafa .kick { color: var(--green-hi); }
+.qafa .qt { font-size: clamp(1.4rem, 1.7vw + .6rem, 2.3rem); max-width: 22ch; }
+.qf-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.qf-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .qafa .qf-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .qafa .qf-t::before { inset: -6vh 0 -6vh; background: linear-gradient(to bottom, rgba(16, 10, 11, .92) 70%, rgba(16, 10, 11, 0)); border-radius: 0; filter: none; }
+  .qafa .cap { font-size: .9rem; line-height: 1.74; }
+  .qafa .qt { font-size: clamp(1.2rem, 5vw, 1.55rem); }
+  .qf-gloss { font-size: .7rem; line-height: 1.7; }
+}
+html:not(.fx-on) .qafa .qf-t::before { display: none; }
+:root:not(.fx-on) .qafa .stage { padding-bottom: 80vh; }
+html.en .qf-gloss > .en { font-size: .88em; }
+.qafa .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+/* English: the last panel in two steps (the class comes from qafa.js): its words, then from p .9375 its gloss alone; not during Play (play.js measures the blocks) */
+html.en.fx-on:not(.playing) .qafa:not(.en-gl) .qf-t:last-of-type > .qf-gloss, html.en.fx-on:not(.playing) .qafa.en-gl .qf-t:last-of-type > :not(.qf-gloss) { display: none; }
+html.en.fx-on .qafa .qf-t:last-of-type > * { animation: en-step .5s ease-out both; }
+@keyframes en-step { from { opacity: 0; } }

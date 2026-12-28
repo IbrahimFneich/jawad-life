@@ -1,0 +1,31 @@
+/* بيت فاطمة (al-Kafi 1:493–494 h2, 'Abdallah b. Razin): the Prophet's Mosque at noon, day after day, then the bath at
+   al-Baqi', then the same noon again. The words keep to a right-hand column, each block on a soft dark panel (shape:
+   rida-life eid.css), because the noon court and sky behind them are bright; the court takes the left and centre. On
+   phones the words sit on top over a scrim and the court keeps the lower part. The gloss («من الخبر … ومن الرسم لا من
+   الخبر …») shows on every screen size. One breakpoint (640px), as in the canvas. */
+.bayt .stage { background: #120c09; }
+.bayt .bt-t { top: 8vh; max-width: min(100%, 33rem); }
+.bayt .bt-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.2rem -1.4rem -1.1rem -2rem; pointer-events: none;
+  background: rgba(18, 12, 9, .76); border-radius: 14px; filter: blur(12px);
+}
+.bayt .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.bayt .qt { font-size: clamp(1.45rem, 2.2vw + .5rem, 2.5rem); }
+.bayt .kick { color: var(--green-hi); }
+.bayt .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.bt-gloss { margin: .8rem 0 0; max-width: 33rem; font: .8rem / 1.85 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.bt-gloss b { color: var(--gold-hi); font-weight: 500; }
+@media (max-width: 640px) {
+  .bayt .bt-t { top: 8vh; left: 0; right: 0; max-width: 100%; }
+  .bayt .bt-t::before { inset: -6vh 0 -8vh; background: linear-gradient(to bottom, rgba(18, 12, 9, .92) 64%, rgba(18, 12, 9, 0)); border-radius: 0; filter: none; }
+  .bayt .cap { font-size: .92rem; line-height: 1.78; }
+  .bayt .qt { font-size: 1.3rem; }
+  .bt-gloss { font-size: .7rem; line-height: 1.7; }
+}
+html:not(.fx-on) .bayt .bt-t::before { display: none; }
+:root:not(.fx-on) .bayt .stage { padding-bottom: 80vh; }
+html.en .bt-gloss > .en { font-size: .88em; }
+/* English: the last panel in two steps (the class comes from bayt.js): its words, then from p .9875 its gloss alone; not during Play (play.js measures the blocks) */
+html.en.fx-on:not(.playing) .bayt:not(.en-gl) .bt-t:last-of-type > .bt-gloss, html.en.fx-on:not(.playing) .bayt.en-gl .bt-t:last-of-type > :not(.bt-gloss) { display: none; }
+html.en.fx-on .bayt .bt-t:last-of-type > * { animation: en-step .5s ease-out both; }
+@keyframes en-step { from { opacity: 0; } }
